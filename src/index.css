@@ -1,0 +1,127 @@
+@import 'tailwindcss';
+
+@theme {
+  /* Japandi: warm paper, ink, stone — zen restraint + hygge warmth */
+  --font-display: 'Cormorant Garamond', ui-serif, Georgia, serif;
+  --font-sans: 'DM Sans', ui-sans-serif, system-ui, sans-serif;
+
+  --color-paper: #f5f2eb;
+  --color-paper-deep: #ebe6dc;
+  --color-ink: #2a2622;
+  --color-ink-muted: #5c564e;
+  --color-stone: #9a9288;
+  --color-sand: #dfd8cc;
+  --color-rice: #faf8f4;
+  --color-moss: #5a6b58;
+  --color-moss-light: #7a8a78;
+  --color-bamboo: #6d7f6b;
+  --color-terracotta: #9a7b5c;
+
+  --shadow-soft: 0 2px 16px -4px rgb(42 38 34 / 0.08), 0 8px 24px -8px rgb(42 38 34 / 0.06);
+  --shadow-lift: 0 4px 24px -6px rgb(42 38 34 / 0.12), 0 12px 32px -12px rgb(42 38 34 / 0.08);
+
+  --ease-zen: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-hygge: cubic-bezier(0.33, 1, 0.68, 1);
+}
+
+@keyframes fade-rise {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes grain-shift {
+  0%,
+  100% {
+    opacity: 0.35;
+  }
+  50% {
+    opacity: 0.45;
+  }
+}
+
+body {
+  margin: 0;
+  min-height: 100svh;
+  font-family: var(--font-sans);
+  color: var(--color-ink);
+  background-color: var(--color-paper);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Soft paper grain — barely-there texture */
+body::before {
+  content: '';
+  pointer-events: none;
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  opacity: 0.4;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.12'/%3E%3C/svg%3E");
+  animation: grain-shift 8s ease-in-out infinite;
+}
+
+#root {
+  position: relative;
+  z-index: 1;
+  min-height: 100svh;
+}
+
+.animate-fade-rise {
+  animation: fade-rise 0.7s var(--ease-zen) both;
+}
+
+.animate-fade-in {
+  animation: fade-in 0.55s var(--ease-hygge) both;
+}
+
+.animate-stagger > * {
+  animation: fade-rise 0.55s var(--ease-zen) both;
+}
+
+/* Stagger delays via nth-child for stat cards */
+.animate-stagger > *:nth-child(1) {
+  animation-delay: 0ms;
+}
+.animate-stagger > *:nth-child(2) {
+  animation-delay: 55ms;
+}
+.animate-stagger > *:nth-child(3) {
+  animation-delay: 110ms;
+}
+
+.transition-zen {
+  transition-property: transform, box-shadow, background-color, border-color, color, opacity;
+  transition-duration: 380ms;
+  transition-timing-function: var(--ease-zen);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-fade-rise,
+  .animate-fade-in,
+  .animate-stagger > * {
+    animation: none;
+  }
+
+  body::before {
+    animation: none;
+  }
+
+  .transition-zen {
+    transition-duration: 80ms;
+  }
+}
